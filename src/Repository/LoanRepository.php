@@ -4,6 +4,7 @@ namespace App\Repository;
 
 use App\Entity\Loan;
 use App\Entity\LoanStatus;
+use DateTimeZone;
 use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
 use Doctrine\Persistence\ManagerRegistry;
 
@@ -57,8 +58,6 @@ class LoanRepository extends ServiceEntityRepository
 
     public function findPending(): array
     {
-        $date = new \DateTime();
-
         return $this->createQueryBuilder('l')
             ->where('l.status = :status')
             ->setParameter('status', LoanStatus::PENDING)
@@ -88,7 +87,7 @@ class LoanRepository extends ServiceEntityRepository
 
     public function findOutPendingReturn(): array
     {
-        $now = new \DateTime('now');
+        $now = new \DateTime('now', new DateTimeZone('Europe/Paris'));
 
         return $this->createQueryBuilder('l')
             ->where('l.departure_date < :now')
