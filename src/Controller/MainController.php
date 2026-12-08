@@ -122,7 +122,7 @@ class MainController extends AbstractController
             return $this->redirectToRoute('app_main');
 
         $startDate = new \DateTime("12/11/2026");
-        $endDate = new \DateTime("12/14/2026");
+        $endDate = new \DateTime("12/15/2026");
 
         function getTimeslotSae(\DateTime $date, $startDate, $endDate): int 
         {
