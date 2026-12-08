@@ -24,9 +24,9 @@ class AudiovisualSaeLoanType extends AbstractType
                 'mapped' => false,
                 'label' => 'Créneau horaire',
                 'choices' => [
-                    '9h30' => '0930',
-                    '15h' => '1500',
-                    '20h30' => '2030'
+                    '8h00' => '0800',
+                    '12h30' => '1230',
+                    '17h00' => '1700'
                 ],
                 'required' => true
             ])
@@ -39,9 +39,9 @@ class AudiovisualSaeLoanType extends AbstractType
                 'mapped' => false,
                 'label' => 'Créneau horaire',
                 'choices' => [
-                    '9h30' => '0930',
-                    '15h' => '1500',
-                    '20h30' => '2030'
+                    '8h00' => '0800',
+                    '12h30' => '1230',
+                    '17h00' => '1700'
                 ],
                 'required' => true
             ])
