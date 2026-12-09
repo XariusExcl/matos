@@ -131,8 +131,8 @@ async function formDateChange() {
             const loanEndTimeslotId = loanEndTimeslotElement.options.selectedIndex;
             const timeslotsLength = loanEndTimeslotElement.options.length;
             console.log(`${loanEndDay - loanStartDay == 1}, ${loanEndTimeslotId == 1}`);
-            if ((loanEndDay - loanStartDay > 1) || (loanEndDay - loanStartDay == 1 && loanStartTimeslotId - loanEndTimeslotId <= 0)) {
-                document.querySelector('#creneau-error').innerText = "La durée maximale d'emprunt est de 2 créneaux horaires.";
+            if ((loanEndDay - loanStartDay > 1) || (loanEndDay - loanStartDay == 1 && loanStartTimeslotId - loanEndTimeslotId != 2) || (loanEndDay - loanStartDay == 0 && loanStartTimeslotId - loanEndTimeslotId != -1)) {
+                document.querySelector('#creneau-error').innerText = "La durée maximale d'emprunt est de 1 créneau horaire.";
                 isDateValid = false;
                 return;
             }
