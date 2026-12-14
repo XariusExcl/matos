@@ -11,15 +11,8 @@
 	{% set nextPickup = upcoming|filter(l => l.status == 1)|first %}
 	{% set firstName = app.user ? (app.user.name ?? app.user.email|split('@')[0])|split(' ')|first : null %}
 
-	<main class="mx-auto max-w-6xl px-4 pb-28 pt-6 md:px-6 md:pb-10 md:pt-10">
-		<section class="grid grid-cols-1 gap-6 md:grid-cols-[minmax(0,1fr)_400px]">
-			<div class="md:m-card md:p-10">
-				<p class="text-ink-500">{{ firstName ? 'Bonjour ' ~ firstName : 'Bienvenue sur MATOS' }}</p>
-				<h1 class="mt-1 text-2xl font-bold md:text-[32px] md:leading-10">Quel matériel veux-tu emprunter ?</h1>
-				<p class="mt-3 max-w-xl text-ink-500">Caméras, micros, lumières, casques VR et tablettes graphiques du département MMI, à réserver en quelques clics.</p>
-				<a href="{{ path('reservation_form', {formSlug: audiovisualCategory.slug}) }}" class="btn btn-neutral mt-6 h-12 px-6">Faire une demande d'emprunt {{ ui.icon('arrow-right', 'h-4 w-4') }}</a>
-			</div>
-
+	<main class="mx-auto max-w-7xl px-4 pb-28 pt-6 md:px-6 md:pb-10 md:pt-10">
+		<section class="grid grid-cols-1 gap-6 ">
 			{% if nextPickup %}
 				<div class="flex flex-col gap-4 rounded-[20px] bg-ink-900 p-6 text-white md:p-7">
 					<div class="flex items-center justify-between">
@@ -41,11 +34,18 @@
 					</div>
 					<a href="{{ path('login') }}" class="btn btn-primary h-12">Se connecter</a>
 				</div>
+			{% else %}
+				<div class="md:m-card md:p-10">
+					<p class="text-ink-500">{{ firstName ? 'Bonjour ' ~ firstName : 'Bienvenue sur MATOS' }}</p>
+					<h1 class="mt-1 text-2xl font-bold md:text-[32px] md:leading-10">Quel matériel veux-tu emprunter ?</h1>
+					<p class="mt-3 text-ink-500">Caméras, micros, lumières, casques VR et tablettes graphiques du département MMI, à réserver en quelques clics.</p>
+					<a href="{{ path('reservation_form', {formSlug: audiovisualCategory.slug}) }}" class="btn btn-neutral mt-6 h-12 px-6">Faire une demande d'emprunt {{ ui.icon('arrow-right', 'h-4 w-4') }}</a>
+				</div>
 			{% endif %}
 		</section>
 
 		<section class="mt-8 md:mt-10">
-			<h2 class="mb-4 text-lg font-bold md:text-xl">Catégories</h2>
+			<h2 class="mb-4 text-lg font-bold md:text-xl">Faire une demande d'emprunt</h2>
 			<div class="grid grid-cols-1 gap-4 sm:grid-cols-3">
 				{% for cat in [
 					{slug: audiovisualCategory.slug, name: audiovisualCategory.name, sub: 'Caméras, objectifs, micros, lumières', image: 'bg.webp', icon: 'camera'},
@@ -108,7 +108,7 @@
 				<ul class="flex flex-col gap-4">
 					{% for rule in [
 						{icon: 'clock', title: '24 h à l\'avance', text: 'Les demandes se font au minimum la veille.'},
-						{icon: 'calendar', title: 'Durée maximale', text: '1 jour en audiovisuel (vendredi → lundi possible), 1 semaine en VR et tablettes.'},
+						{icon: 'calendar', title: 'Durée maximale', text: '1 jour en audiovisuel (vendredi → lundi possible), 1 semaine pour VR et tablettes.'},
 						{icon: 'box', title: (saeMode ? '1 demande' : '2 demandes') ~ ' en cours', text: 'Rends ton matériel pour en réserver d\'autres.'}
 					] %}
 						<li class="flex gap-3">

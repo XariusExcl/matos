@@ -76,7 +76,7 @@
 					<h2 class="font-semibold">Ma demande</h2>
 					<p class="flex items-center gap-2 rounded-xl bg-surface-muted px-3 py-2.5 text-sm font-semibold text-ink-700">{{ ui.icon('calendar', 'h-4 w-4 shrink-0 text-ink-500') }}<span data-recap-slot>Choisis un créneau</span></p>
 					<ul class="flex flex-col gap-2 text-sm" data-recap-items><li class="text-ink-400">Aucun matériel pour l'instant.</li></ul>
-					<p class="flex items-center gap-2 text-sm text-ink-700">{{ ui.icon('pin', 'h-4 w-4 text-ink-500') }}Retrait et retour au Studio (H017)</p>
+					<p class="flex items-center gap-2 text-sm text-ink-700">{{ ui.icon('pin', 'h-4 w-4 text-ink-500') }}Retrait et retour {% if "Audiovisuel" in formName %} au Studio (H017){% else %} en H110{% endif %}</p>
 					<button type="button" class="btn btn-neutral h-12" data-main-action>Continuer {{ ui.icon('arrow-right', 'h-4 w-4') }}</button>
 				</div>
 			</aside>

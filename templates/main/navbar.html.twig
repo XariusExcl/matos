@@ -25,7 +25,7 @@
 		</nav>
 		<div class="ml-auto flex items-center gap-3">
 			{% if is_granted('ROLE_ADMIN') %}
-				<a href="{{ path('admin') }}" class="hidden items-center gap-1.5 rounded-full bg-ink-900 px-3 py-1.5 text-xs font-semibold text-white sm:flex">{{ ui.icon('shield', 'h-4 w-4') }}Admin</a>
+				<a href="{{ path('admin') }}" class="hidden items-center gap-1.5 rounded-full bg-ink-900 px-3 py-1.5 text-xs font-semibold text-white sm:flex">{{ ui.icon('shield', 'h-4 w-4') }}Back office</a>
 			{% endif %}
 			{% if app.user %}
 				<div class="dropdown dropdown-end">
@@ -37,7 +37,7 @@
 						<li class="menu-title text-ink-900">{{ displayName }}</li>
 						<li><a href="{{ path('app_myloans') }}">{{ ui.icon('clipboard', 'h-4 w-4') }}Mes emprunts</a></li>
 						{% if is_granted('ROLE_ADMIN') %}
-							<li class="sm:hidden"><a href="{{ path('admin') }}">{{ ui.icon('shield', 'h-4 w-4') }}Admin</a></li>
+							<li class="sm:hidden"><a href="{{ path('admin') }}">{{ ui.icon('shield', 'h-4 w-4') }}Back office</a></li>
 						{% endif %}
 						<li><a href="{{ logout_path(key = null) }}">{{ ui.icon('logout', 'h-4 w-4') }}Se déconnecter</a></li>
 					</ul>
